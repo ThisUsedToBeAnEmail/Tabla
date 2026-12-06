@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabla demo</title>
+  <link rel="stylesheet" href="../tabla.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+  <header class="demo-head">
+    <h1>Tabla</h1>
+    <div class="demo-controls">
+      <label for="demoTheme">Theme</label>
+      <select id="demoTheme" class="tabla-select">
+        <option value="">System</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+      <label for="demoLocale">Language</label>
+      <select id="demoLocale" class="tabla-select">
+        <option value="">English</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="demo-section" id="people">
+      <h2>Rows from an array</h2>
+      <p>Sorting, searching, paging, selection, a row menu on right click or Shift+F10, column
+        profiles, export, totals under the columns, bars and icons drawn from the values.</p>
+      <table id="peopleTable"></table>
+      <p class="demo-note" id="peopleNote" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="demo-section" id="orders">
+      <h2>Rows from a server</h2>
+      <p>Each page, sort and search is a request. This page answers them itself from 240 orders.
+        A select filters by status and two inputs by date.</p>
+      <div class="demo-filters">
+        <label for="orderStatus">Status</label>
+        <select id="orderStatus" class="tabla-select">
+          <option value="">Any status</option>
+          <option value="open">Open</option>
+          <option value="paid">Paid</option>
+          <option value="shipped">Shipped</option>
+          <option value="returned">Returned</option>
+        </select>
+        <span id="orderDates"></span>
+      </div>
+      <table id="ordersTable"></table>
+    </section>
+
+    <section class="demo-section" id="live">
+      <h2>Live rows</h2>
+      <p>A price changes every second and its row flashes. Pause stops the updates.</p>
+      <div class="demo-filters">
+        <button type="button" class="tabla-btn" id="livePause">Pause</button>
+      </div>
+      <table id="liveTable"></table>
+    </section>
+
+    <section class="demo-section" id="stacked">
+      <h2>Cards on a narrow screen</h2>
+      <p>The same table in a 360 pixel box: each row is a card with its labels.</p>
+      <div class="demo-phone">
+        <table id="stackTable"></table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="../tabla.js"></script>
+  <script src="../locales/fr.js"></script>
+  <script src="demo.js"></script>
+
+</body>
+</html>

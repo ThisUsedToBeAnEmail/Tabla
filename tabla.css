@@ -1,0 +1,2953 @@
+/**
+ * Tabla 0.1.0
+ *
+ * The stylesheet of tabla.js. Every colour, space and radius is a custom property
+ * named --tabla-*, set on :root, so a page restyles a table by setting a few of them.
+ *
+ * Light is the default. Dark applies under [data-theme="dark"] or .tabla-dark, and
+ * when the system asks for dark and the page has not said data-theme="light" or
+ * .tabla-light on its root element.
+ *
+ * @license MIT
+ */
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+
+:root {
+  --tabla-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tabla-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --tabla-font-size: 0.9375rem;
+  --tabla-font-size-sm: 0.875rem;
+  --tabla-font-size-xs: 0.75rem;
+  --tabla-pagination-font-size: 0.875rem;
+  --tabla-weight-normal: 400;
+  --tabla-weight-medium: 500;
+  --tabla-weight-semibold: 600;
+  --tabla-weight-bold: 700;
+
+  --tabla-space-xs: 6px;
+  --tabla-space-sm: 12px;
+  --tabla-space-md: 16px;
+  --tabla-space-lg: 24px;
+  --tabla-radius-sm: 4px;
+  --tabla-radius: 6px;
+  --tabla-radius-lg: 8px;
+  --tabla-radius-full: 9999px;
+  --tabla-control-height: 36px;
+  --tabla-tap-min: 44px;
+  --tabla-transition: 150ms ease;
+
+  --tabla-bg: #ffffff;
+  --tabla-bg-secondary: #f6f8fa;
+  --tabla-bg-tertiary: #eaeef2;
+  --tabla-bg-subtle: #f8f9fa;
+  --tabla-bg-elevated: #ffffff;
+  --tabla-bg-hover: #eaeef2;
+  --tabla-text: #1f2328;
+  --tabla-text-secondary: #57606a;
+  --tabla-text-muted: #656d76;
+  --tabla-border: #d0d7de;
+  --tabla-border-muted: #e6e8eb;
+  --tabla-border-emphasis: #8c959f;
+
+  --tabla-accent: #0969da;
+  --tabla-accent-rgb: 9, 105, 218;
+  --tabla-accent-text: #0969da;
+  --tabla-accent-contrast: #ffffff;
+  --tabla-accent-bg: rgba(var(--tabla-accent-rgb), 0.1);
+
+  --tabla-success: #1a7f37;
+  --tabla-success-rgb: 26, 127, 55;
+  --tabla-success-bg: rgba(26, 127, 55, 0.12);
+  --tabla-warning: #9a6700;
+  --tabla-warning-rgb: 154, 103, 0;
+  --tabla-warning-bg: rgba(154, 103, 0, 0.14);
+  --tabla-warning-text: #7d4e00;
+  --tabla-warning-contrast: #ffffff;
+  --tabla-danger: #cf222e;
+  --tabla-danger-rgb: 207, 34, 46;
+  --tabla-danger-bg: rgba(207, 34, 46, 0.1);
+  --tabla-danger-text: #a40e26;
+  --tabla-info: #0969da;
+  --tabla-info-bg: rgba(9, 105, 218, 0.1);
+
+  --tabla-stripe: #f6f8fa;
+  --tabla-row-hover: rgba(var(--tabla-accent-rgb), 0.08);
+  --tabla-stripe-hover: rgba(var(--tabla-accent-rgb), 0.12);
+  --tabla-row-flash: rgba(255, 212, 59, 0.45);
+  --tabla-veil: rgba(255, 255, 255, 0.7);
+  --tabla-mark-bg: #fff3bf;
+  --tabla-mark-text: #1f2328;
+  --tabla-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  --tabla-focus-color: var(--tabla-accent);
+  --tabla-focus-width: 2px;
+  --tabla-focus-style: solid;
+  --tabla-focus-offset: 2px;
+  --tabla-focus-offset-inset: -2px;
+  --tabla-focus-shadow: none;
+  --tabla-focus-shadow-inset: none;
+
+  --tabla-toolbar-gap: var(--tabla-space-sm);
+  --tabla-toolbar-padding: var(--tabla-space-sm) 0;
+  --tabla-toolbar-bg: transparent;
+  --tabla-toolbar-border: none;
+}
+
+[data-theme="dark"],
+.tabla-dark {
+  --tabla-bg: #0d1117;
+  --tabla-bg-secondary: #161b22;
+  --tabla-bg-tertiary: #21262d;
+  --tabla-bg-subtle: #1c2128;
+  --tabla-bg-elevated: #2d333b;
+  --tabla-bg-hover: #21262d;
+  --tabla-text: #e6edf3;
+  --tabla-text-secondary: #9da7b3;
+  --tabla-text-muted: #8b949e;
+  --tabla-border: #30363d;
+  --tabla-border-muted: #21262d;
+  --tabla-border-emphasis: #6e7681;
+
+  --tabla-accent: #2f81f7;
+  --tabla-accent-rgb: 47, 129, 247;
+  --tabla-accent-text: #58a6ff;
+  --tabla-accent-contrast: #0d1117;
+
+  --tabla-success: #3fb950;
+  --tabla-success-rgb: 63, 185, 80;
+  --tabla-success-bg: rgba(63, 185, 80, 0.15);
+  --tabla-warning: #d29922;
+  --tabla-warning-rgb: 210, 153, 34;
+  --tabla-warning-bg: rgba(210, 153, 34, 0.15);
+  --tabla-warning-text: #e3b341;
+  --tabla-warning-contrast: #0d1117;
+  --tabla-danger: #f85149;
+  --tabla-danger-rgb: 248, 81, 73;
+  --tabla-danger-bg: rgba(248, 81, 73, 0.15);
+  --tabla-danger-text: #ff7b72;
+  --tabla-info: #58a6ff;
+  --tabla-info-bg: rgba(88, 166, 255, 0.15);
+
+  --tabla-stripe: rgba(255, 255, 255, 0.03);
+  --tabla-row-hover: rgba(255, 255, 255, 0.08);
+  --tabla-stripe-hover: rgba(255, 255, 255, 0.1);
+  --tabla-row-flash: rgba(210, 153, 34, 0.35);
+  --tabla-veil: rgba(0, 0, 0, 0.7);
+  --tabla-mark-bg: #d29922;
+  --tabla-mark-text: #000000;
+  --tabla-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.tabla-light) {
+    --tabla-bg: #0d1117;
+    --tabla-bg-secondary: #161b22;
+    --tabla-bg-tertiary: #21262d;
+    --tabla-bg-subtle: #1c2128;
+    --tabla-bg-elevated: #2d333b;
+    --tabla-bg-hover: #21262d;
+    --tabla-text: #e6edf3;
+    --tabla-text-secondary: #9da7b3;
+    --tabla-text-muted: #8b949e;
+    --tabla-border: #30363d;
+    --tabla-border-muted: #21262d;
+    --tabla-border-emphasis: #6e7681;
+
+    --tabla-accent: #2f81f7;
+    --tabla-accent-rgb: 47, 129, 247;
+    --tabla-accent-text: #58a6ff;
+    --tabla-accent-contrast: #0d1117;
+
+    --tabla-success: #3fb950;
+    --tabla-success-rgb: 63, 185, 80;
+    --tabla-success-bg: rgba(63, 185, 80, 0.15);
+    --tabla-warning: #d29922;
+    --tabla-warning-rgb: 210, 153, 34;
+    --tabla-warning-bg: rgba(210, 153, 34, 0.15);
+    --tabla-warning-text: #e3b341;
+    --tabla-warning-contrast: #0d1117;
+    --tabla-danger: #f85149;
+    --tabla-danger-rgb: 248, 81, 73;
+    --tabla-danger-bg: rgba(248, 81, 73, 0.15);
+    --tabla-danger-text: #ff7b72;
+    --tabla-info: #58a6ff;
+    --tabla-info-bg: rgba(88, 166, 255, 0.15);
+
+    --tabla-stripe: rgba(255, 255, 255, 0.03);
+    --tabla-row-hover: rgba(255, 255, 255, 0.08);
+    --tabla-stripe-hover: rgba(255, 255, 255, 0.1);
+    --tabla-row-flash: rgba(210, 153, 34, 0.35);
+    --tabla-veil: rgba(0, 0, 0, 0.7);
+    --tabla-mark-bg: #d29922;
+    --tabla-mark-text: #000000;
+    --tabla-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+.tabla-wrapper,
+.tabla-menu,
+.tabla-pagination-root {
+  font-family: var(--tabla-font);
+  font-size: var(--tabla-font-size);
+  line-height: 1.5;
+  color: var(--tabla-text);
+  box-sizing: border-box;
+}
+
+.tabla-wrapper *,
+.tabla-wrapper *::before,
+.tabla-wrapper *::after,
+.tabla-menu *,
+.tabla-menu *::before,
+.tabla-menu *::after {
+  box-sizing: border-box;
+}
+
+.tabla-hidden {
+  display: none !important;
+}
+
+.tabla-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.tabla-muted {
+  color: var(--tabla-text-muted);
+  font-size: var(--tabla-font-size-xs);
+}
+
+.tabla-block {
+  display: block;
+}
+
+.tabla-inline {
+  display: inline-block;
+}
+
+.tabla-flex-center {
+  display: flex;
+  align-items: center;
+}
+
+.tabla-gap-end {
+  margin-inline-end: 0.5rem;
+}
+
+.tabla-gap-below {
+  margin-bottom: var(--tabla-space-md);
+}
+
+/* ============================================================
+   Icons
+   ============================================================ */
+
+.tabla-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex: 0 0 auto;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.tabla-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: var(--tabla-control-height);
+  padding: 0.375rem 0.75rem;
+  font: inherit;
+  font-size: var(--tabla-font-size-sm);
+  font-weight: var(--tabla-weight-medium);
+  line-height: 1.25;
+  color: var(--tabla-text);
+  background: var(--tabla-bg-secondary);
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color var(--tabla-transition), border-color var(--tabla-transition), color var(--tabla-transition);
+}
+
+.tabla-btn:hover {
+  background: var(--tabla-bg-tertiary);
+  border-color: var(--tabla-border-emphasis);
+}
+
+.tabla-btn:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+}
+
+.tabla-btn:disabled,
+.tabla-btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabla-btn-sm {
+  min-height: 30px;
+  padding: 0.25rem 0.625rem;
+}
+
+.tabla-btn-primary {
+  color: var(--tabla-accent-contrast);
+  background: var(--tabla-accent);
+  border-color: var(--tabla-accent);
+}
+
+.tabla-btn-primary:hover {
+  background: var(--tabla-accent);
+  border-color: var(--tabla-accent);
+  filter: brightness(1.08);
+}
+
+.tabla-btn-secondary {
+  background: var(--tabla-bg-secondary);
+}
+
+.tabla-btn-outline {
+  background: transparent;
+}
+
+.tabla-btn-danger {
+  color: #ffffff;
+  background: var(--tabla-danger);
+  border-color: var(--tabla-danger);
+}
+
+.tabla-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--tabla-space-xs);
+}
+
+.tabla-btn-group-separator {
+  width: 1px;
+  align-self: stretch;
+  background: var(--tabla-border);
+}
+
+.tabla-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tabla-space-xs);
+}
+
+/* ============================================================
+   Fields
+   ============================================================ */
+
+.tabla-input,
+.tabla-select {
+  min-height: var(--tabla-control-height);
+  padding: 0.375rem 0.625rem;
+  font: inherit;
+  font-size: var(--tabla-font-size-sm);
+  color: var(--tabla-text);
+  background-color: var(--tabla-bg);
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius);
+  transition: border-color var(--tabla-transition), box-shadow var(--tabla-transition);
+}
+
+.tabla-select {
+  padding-inline-end: 1.75rem;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.tabla-select[multiple] {
+  padding-inline-end: 0.625rem;
+  background-image: none;
+}
+
+.tabla-input:focus,
+.tabla-select:focus {
+  outline: none;
+  border-color: var(--tabla-accent);
+  box-shadow: 0 0 0 3px rgba(var(--tabla-accent-rgb), 0.25);
+}
+
+.tabla-check {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--tabla-accent);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+/* ============================================================
+   Menus
+   ============================================================ */
+
+.tabla-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.tabla-dropdown-toggle::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-inline-start: 0.25rem;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+
+.tabla-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  inset-inline-start: 0;
+  z-index: 1000;
+  min-width: 11rem;
+  max-height: min(70vh, 28rem);
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+  text-align: start;
+  background: var(--tabla-bg-elevated);
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius);
+  box-shadow: var(--tabla-shadow);
+}
+
+.tabla-menu.tabla-menu-open {
+  display: block;
+}
+
+.tabla-menu.tabla-menu-end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+.tabla-menu.tabla-menu-up {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.tabla-menu > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabla-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.4375rem 0.625rem;
+  font: inherit;
+  font-size: var(--tabla-font-size-sm);
+  color: var(--tabla-text);
+  text-align: start;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: var(--tabla-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+
+.tabla-menu-item:hover,
+.tabla-menu-item:focus {
+  background: var(--tabla-bg-hover);
+  color: var(--tabla-text);
+}
+
+.tabla-menu-item:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset-inset);
+}
+
+.tabla-menu-item.active {
+  color: var(--tabla-accent-text);
+  font-weight: var(--tabla-weight-medium);
+}
+
+.tabla-menu-item.disabled,
+.tabla-menu-item[aria-disabled="true"] {
+  color: var(--tabla-text-muted);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.tabla-menu-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tabla-menu-shortcut {
+  font-family: var(--tabla-font-mono);
+  font-size: var(--tabla-font-size-xs);
+  color: var(--tabla-text-muted);
+}
+
+.tabla-menu-divider {
+  height: 0;
+  margin: 0.25rem 0;
+  border: 0;
+  border-top: 1px solid var(--tabla-border-muted);
+}
+
+.tabla-menu-header {
+  padding: 0.375rem 0.625rem 0.25rem;
+  font-size: var(--tabla-font-size-xs);
+  font-weight: var(--tabla-weight-semibold);
+  color: var(--tabla-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tabla-menu-checklist {
+  min-width: 12.5rem;
+  padding: 0.5rem;
+}
+
+/* The context menu: at a point of the viewport */
+.tabla-context {
+  position: fixed;
+  top: 0;
+  left: 0;
+  inset-inline-start: auto;
+  overflow: visible;
+  max-height: none;
+  z-index: 10000;
+}
+
+.tabla-context-parent {
+  position: relative;
+}
+
+.tabla-menu-chevron {
+  margin-inline-start: auto;
+}
+
+.tabla-context-sub {
+  position: absolute;
+  top: -0.25rem;
+  left: 100%;
+  inset-inline-start: 100%;
+}
+
+.tabla-context-sub.tabla-context-sub-left {
+  left: auto;
+  right: 100%;
+  inset-inline-start: auto;
+  inset-inline-end: 100%;
+}
+
+/* ============================================================
+   Notices, badges, words
+   ============================================================ */
+
+.tabla-notice {
+  display: none;
+  margin-top: var(--tabla-space-sm);
+  padding: 0.5rem 0.75rem;
+  font-size: var(--tabla-font-size-sm);
+  color: var(--tabla-text);
+  background: var(--tabla-info-bg);
+  border: 1px solid var(--tabla-border);
+  border-inline-start: 3px solid var(--tabla-info);
+  border-radius: var(--tabla-radius);
+}
+
+.tabla-notice.tabla-notice-shown {
+  display: block;
+}
+
+.tabla-notice[data-kind="error"] {
+  background: var(--tabla-danger-bg);
+  border-inline-start-color: var(--tabla-danger);
+}
+
+.tabla-notice[data-kind="success"] {
+  background: var(--tabla-success-bg);
+  border-inline-start-color: var(--tabla-success);
+}
+
+.tabla-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: var(--tabla-font-size-xs);
+  font-weight: var(--tabla-weight-medium);
+  line-height: 1.4;
+  color: var(--tabla-text);
+  background: var(--tabla-bg-tertiary);
+  border-radius: var(--tabla-radius-full);
+  white-space: nowrap;
+}
+
+.tabla-badge-info {
+  color: var(--tabla-accent-text);
+  background: var(--tabla-info-bg);
+}
+
+.tabla-badge-success {
+  color: var(--tabla-success);
+  background: var(--tabla-success-bg);
+}
+
+.tabla-badge-warning {
+  color: var(--tabla-warning-text);
+  background: var(--tabla-warning-bg);
+}
+
+.tabla-badge-danger {
+  color: var(--tabla-danger-text);
+  background: var(--tabla-danger-bg);
+}
+
+.tabla-bool-yes {
+  color: var(--tabla-success);
+}
+
+.tabla-bool-no {
+  color: var(--tabla-text-muted);
+}
+
+.tabla-date-range-sep {
+  color: var(--tabla-text-muted);
+}
+
+/* ============================================================
+   The table
+   ============================================================ */
+
+/* ============================================
+   CLIENT FILTER CONTAINER
+   ============================================ */
+.tabla-client-filter {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.tabla-client-filter select {
+  width: 200px;
+  height: 36px;
+  font-size: 12px;
+}
+
+/* ============================================
+   DATE FILTER CONTAINERS
+   ============================================ */
+.tabla-date-filter {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.tabla-date-filter select {
+  width: 150px;
+  background: var(--tabla-bg-elevated);
+  border: 1px solid var(--tabla-border);
+  color: var(--tabla-text);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  height: 36px;
+}
+
+.tabla-date-range {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.tabla-date-range input {
+  width: 240px;
+  background: var(--tabla-bg-elevated);
+  border: 1px solid var(--tabla-border);
+  color: var(--tabla-text);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.tabla-date-range input:hover {
+  border-color: var(--tabla-accent);
+}
+
+.tabla-date-range input:focus-visible {
+  border-color: var(--tabla-focus-color);
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+}
+
+/* ============================================
+   HEADER ACTIONS
+   Primary rules are in buttons.css - this just adds table-specific context
+   ============================================ */
+/* Note: .tabla-header-actions base styles are in buttons.css */
+.tabla-search-box {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+
+.tabla-search-box input {
+  width: 100%;
+  padding: 6px 12px 6px 32px;
+  background: var(--tabla-bg-secondary);
+  border: 1px solid var(--tabla-border);
+  border-radius: 6px;
+  color: var(--tabla-text);
+  font-size: 12px;
+  height: var(--tabla-control-height, 36px);
+  transition: all 0.2s ease;
+}
+
+.tabla-search-box input:focus {
+  border-color: var(--tabla-focus-color);
+}
+
+.tabla-search-box::before {
+  content: '🔍';
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+	.tabla-search-box input {
+	    padding: 10px 18px 10px 40px;
+	    font-size: 13px;
+	}
+}
+
+@media (max-width: 576px) {
+	.tabla-search-box input {
+	    padding: 10px 15px 10px 38px;
+	    font-size: 12px;
+	    border-radius: 20px;
+	}
+
+	.tabla-search-box::before {
+	    left: 15px;
+	    font-size: 14px;
+	}
+}
+
+.tabla-search-box input:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+@media print {
+	.tabla-header-actions {
+	    display: none;
+	}
+}
+
+/* ============================================
+   TABLE
+   ============================================ */
+
+/* Wrapper and layout */
+.tabla-wrapper {
+  width: 100%;
+  position: relative;
+
+  /* Toolbar customization variables */
+  --tabla-toolbar-bg: transparent;
+  --tabla-toolbar-border: none;
+  --tabla-toolbar-padding: var(--tabla-space-sm, 0.5rem) 0;
+  --tabla-toolbar-gap: var(--tabla-space-md, 1rem);
+}
+
+.tabla-header,
+.tabla-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--tabla-space-md) 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Context Menu Hint */
+.tabla-context-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--tabla-text-muted, #6c757d);
+  padding: 0.25rem 0.5rem;
+  background: var(--tabla-bg-tertiary, rgba(0, 0, 0, 0.03));
+  border-radius: var(--tabla-radius-sm, 4px);
+  cursor: help;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.tabla-context-hint .tabla-icon {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.tabla-context-hint span {
+  opacity: 0.9;
+}
+
+.tabla-context-hint kbd {
+  display: inline-block;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.625rem;
+  font-family: inherit;
+  background: var(--tabla-bg, #fff);
+  border: 1px solid var(--tabla-border, #dee2e6);
+  border-radius: 3px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  margin-left: 0.25rem;
+}
+
+.tabla-context-hint:hover {
+  color: var(--tabla-text, #212529);
+  background: var(--tabla-bg-secondary, rgba(0, 0, 0, 0.05));
+}
+
+@media (max-width: 576px) {
+	.tabla-context-hint span,
+	.tabla-context-hint kbd {
+	    display: none;
+	}
+
+	.tabla-context-hint::after {
+	    content: 'Tap & hold';
+	    font-size: 0.7rem;
+	}
+
+	/* The hint in the page's language */
+	.tabla-context-hint[data-tap-label]::after {
+	    content: attr(data-tap-label);
+	}
+}
+
+/* Toolbar container */
+.tabla-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--tabla-toolbar-gap);
+  flex-wrap: wrap;
+  padding: var(--tabla-toolbar-padding);
+  background: var(--tabla-toolbar-bg);
+  border-bottom: var(--tabla-toolbar-border);
+}
+
+.tabla-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--tabla-space-sm, 0.5rem);
+  flex-wrap: wrap;
+}
+
+.tabla-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--tabla-space-md, 1rem);
+  flex-wrap: wrap;
+}
+
+/* Length menu */
+.tabla-length {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--tabla-text-secondary, #6c757d);
+}
+
+.tabla-length-select {
+  width: auto;
+  min-width: 4rem;
+  background: var(--tabla-bg, #fff);
+  color: var(--tabla-text, #212529);
+  border: 1px solid var(--tabla-border, #dee2e6);
+  border-radius: var(--tabla-radius, 0.375rem);
+  padding: 0.375rem 0.75rem;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.tabla-length-select:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+  border-color: var(--tabla-focus-color);
+}
+
+/* Search */
+.tabla-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tabla-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--tabla-text-muted);
+  pointer-events: none;
+  font-size: 0.875rem;
+  z-index: 1;
+}
+
+.tabla-search-input {
+  padding: 0.375rem 2rem 0.375rem 2.25rem !important;
+  padding-left: 2.25rem !important;
+  border: 1px solid var(--tabla-border, #dee2e6);
+  border-radius: var(--tabla-radius);
+  background: var(--tabla-bg, #fff);
+  color: var(--tabla-text, #212529);
+  font-size: 0.875rem;
+  min-width: 200px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.tabla-search-input::placeholder {
+  color: var(--tabla-text-muted, #6c757d);
+}
+
+.tabla-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.tabla-search-input:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+  border-color: var(--tabla-focus-color);
+}
+
+.tabla-search-clear {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  background: var(--tabla-bg-tertiary);
+  color: var(--tabla-text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.625rem;
+  transition: all 0.15s ease;
+}
+
+.tabla-search-clear:hover {
+  background: var(--tabla-danger);
+  color: white;
+}
+
+.tabla-search-clear:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+/* Search highlight */
+.tabla-highlight {
+  background: var(--tabla-warning);
+  color: var(--tabla-warning-contrast, #000);
+  padding: 0.1em 0.2em;
+  border-radius: 2px;
+}
+
+/* Info display */
+.tabla-info {
+  color: var(--tabla-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Pagination: The pager draws the controls inside. The wrapper
+   takes the footer's room beside the info line (the page-number window is sized to it), and
+   the controls sit at its end */
+.tabla-pagination {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.tabla-pagination:empty {
+  display: none;
+}
+
+.tabla-pagination .tabla-pagination--pages,
+.tabla-pagination .tabla-pagination--simple {
+  justify-content: flex-end;
+}
+
+/* Table container - prevent scroll container from stealing focus */
+.tabla-container {
+  overflow-x: auto;
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius);
+}
+
+.tabla-container:focus {
+  outline: none;  /* Container shouldn't show focus, rows should */
+}
+
+/* Table base */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+/* Table focus indicator - when table itself has focus before moving to row */
+.tabla:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset-inset);
+  box-shadow: var(--tabla-focus-shadow-inset);
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--tabla-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 0; /* Allows text-overflow to work with table-layout: fixed */
+}
+
+/* Header */
+.tabla thead th {
+  background: var(--tabla-bg-secondary);
+  font-weight: 600;
+  color: var(--tabla-text);
+}
+
+/* Scrollable table container with sticky headers */
+.tabla-container {
+  position: relative;
+}
+
+.tabla-scroll-body {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* Horizontal scroll mode: enables scrolling instead of column hiding */
+.tabla-scroll-x {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-scroll-x .tabla {
+  table-layout: auto !important;
+  width: auto !important;
+  min-width: 100%;
+}
+
+.tabla-scroll-x .tabla th,
+.tabla-scroll-x .tabla td {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+
+/* Responsive mode: no horizontal scroll, columns hide instead */
+.tabla-responsive-mode {
+  overflow-x: hidden;
+}
+
+.tabla-responsive-mode.tabla-scroll-body {
+  overflow-x: hidden;
+}
+
+.tabla-responsive-mode .tabla {
+  table-layout: fixed;
+  width: 100%;
+}
+
+@media (max-width: 576px) {
+	.tabla-responsive-mode .tabla th,
+	.tabla-responsive-mode .tabla td {
+	    padding: 0.5rem 0.25rem;
+	    font-size: 0.8rem;
+	}
+}
+
+.tabla-scroll-body .tabla thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tabla-bg-secondary);
+  box-shadow: 0 1px 0 var(--tabla-border);
+}
+
+/* Fixed header class - ensures sticky works in scroll container */
+.tabla-fixed-header thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tabla-bg-secondary);
+  box-shadow: 0 1px 0 var(--tabla-border);
+}
+
+/* Sortable headers */
+.tabla-sortable {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 1.5rem !important;
+}
+
+.tabla-sortable:hover {
+  background: var(--tabla-bg-tertiary);
+}
+
+.tabla-sortable::after {
+  content: '';
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 4px solid var(--tabla-text-muted);
+  opacity: 0.3;
+}
+
+.tabla-sortable::before {
+  content: '';
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%) translateY(4px);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--tabla-text-muted);
+  opacity: 0.3;
+}
+
+.tabla-sort-asc::after {
+  border-bottom-color: var(--tabla-accent);
+  opacity: 1;
+}
+
+.tabla-sort-asc::before {
+  opacity: 0;
+}
+
+.tabla-sort-desc::before {
+  border-top-color: var(--tabla-accent);
+  opacity: 1;
+}
+
+.tabla-sort-desc::after {
+  opacity: 0;
+}
+
+/* Multi-sort order badge */
+.tabla-sort-order {
+  position: absolute;
+  right: 1.25rem;
+  top: 0.25rem;
+  font-size: 0.625rem;
+  background: var(--tabla-accent);
+  color: var(--tabla-accent-contrast);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+/* Body rows */
+.tabla tbody tr:hover {
+  background: var(--tabla-bg-hover, rgba(var(--tabla-accent-rgb), 0.05));
+}
+
+/* Selection column */
+.tabla-select-cell {
+  width: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  text-align: center;
+  padding: var(--tabla-space-xs) !important;
+  vertical-align: middle;
+}
+
+.tabla-select-row,
+.tabla-select-all {
+  /* Match control button size for alignment */
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  cursor: pointer;
+  vertical-align: middle;
+
+  /* Theme-aware checkbox styling */
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--tabla-bg);
+  border: 1.5px solid var(--tabla-border-emphasis, var(--tabla-border));
+  border-radius: var(--tabla-radius-sm, 0.25rem);
+  transition: all 0.15s ease;
+}
+
+.tabla-select-row:hover,
+.tabla-select-all:hover {
+  border-color: var(--tabla-accent);
+  background: var(--tabla-bg-subtle);
+}
+
+.tabla-select-row:checked,
+.tabla-select-all:checked {
+  background: var(--tabla-accent);
+  border-color: var(--tabla-accent);
+}
+
+.tabla-select-row:checked::after,
+.tabla-select-all:checked::after {
+  content: '';
+  display: block;
+  width: 0.375rem;
+  height: 0.625rem;
+  margin: 0.0625rem auto 0;
+  border: solid var(--tabla-accent-contrast, #fff);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.tabla-select-row:focus,
+.tabla-select-all:focus {
+  border-color: var(--tabla-focus-color);
+}
+
+.tabla-select-row:focus-visible,
+.tabla-select-all:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+/* Selected row */
+.tabla-row-selected {
+  background: rgba(var(--tabla-success-rgb, 25, 135, 84), 0.15) !important;
+  box-shadow: inset 3px 0 0 var(--tabla-success, #198754);
+}
+
+.tabla-row-selected:hover {
+  background: rgba(var(--tabla-success-rgb, 25, 135, 84), 0.2) !important;
+}
+
+/* Focused row (keyboard navigation) - high specificity to override conditional formatting */
+.tabla-row-focused,
+.tabla tbody tr.tabla-row.tabla-row-focused,
+.tabla tbody tr.tabla-row-highlight--success.tabla-row-focused,
+.tabla tbody tr.tabla-row-highlight--warning.tabla-row-focused,
+.tabla tbody tr.tabla-row-highlight--error.tabla-row-focused,
+.tabla tbody tr.tabla-row-highlight--create.tabla-row-focused {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color) !important;
+  outline-offset: var(--tabla-focus-offset-inset);
+  background: rgba(var(--tabla-accent-rgb, 13, 110, 253), 0.15) !important;
+  box-shadow: var(--tabla-focus-shadow-inset), inset 5px 0 0 0 var(--tabla-accent) !important;
+}
+
+.tabla-row:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color) !important;
+  outline-offset: var(--tabla-focus-offset-inset);
+  background: rgba(var(--tabla-accent-rgb, 13, 110, 253), 0.15) !important;
+  box-shadow: var(--tabla-focus-shadow-inset), inset 5px 0 0 0 var(--tabla-accent) !important;
+}
+
+@media (prefers-contrast: high) {
+	.tabla-row-focused,
+	.tabla-row:focus-visible {
+	    --tabla-focus-width: 3px;
+	    --tabla-focus-color: Highlight;
+	    background: rgba(var(--tabla-accent-rgb, 13, 110, 253), 0.25) !important;
+	}
+}
+
+/* Row hover only when selectable */
+.tabla[data-selectable="single"] .tabla-row:hover,
+.tabla[data-selectable="multi"] .tabla-row:hover {
+  cursor: pointer;
+  background: var(--tabla-bg-secondary);
+}
+
+/* Loading state */
+.tabla-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Empty state */
+.tabla-empty-row {
+  background: transparent;
+}
+
+.tabla-empty-cell {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: var(--tabla-bg);
+}
+
+.tabla-empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--tabla-text-secondary);
+}
+
+.tabla-empty-icon {
+  font-size: 3rem;
+  color: var(--tabla-text-muted);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Conditional formatting */
+.tabla-databar {
+  position: relative;
+  z-index: 1;
+}
+
+.tabla-databar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  opacity: 0.3;
+  border-radius: 2px;
+}
+
+.tabla-icon-set {
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+	.tabla-header,
+	.tabla-footer {
+	    flex-direction: column;
+	    align-items: stretch;
+	}
+
+	.tabla-search-input {
+	    min-width: 100%;
+	}
+
+	.tabla-pagination,
+	.tabla-pagination .tabla-pagination--pages,
+	.tabla-pagination .tabla-pagination--simple {
+	    justify-content: center;
+	}
+}
+
+/* ============================================
+   Context Menu Integration
+   ============================================ */
+
+/* Context menu styling */
+.tabla-context-menu {
+  min-width: 180px;
+}
+
+/* Highlight row when context menu open */
+.tabla .tabla-context-menu-active {
+  background: rgba(var(--tabla-warning-rgb, 255, 193, 7), 0.15) !important;
+  box-shadow: inset 3px 0 0 var(--tabla-warning, #ffc107);
+}
+
+/* ============================================
+   Advanced Filter & Filter Chips
+   ============================================ */
+
+/* Filter button */
+.tabla-filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tabla-space-xs);
+}
+
+.tabla-filter-btn .tabla-filter-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: var(--tabla-font-size-xs);
+  font-weight: var(--tabla-weight-bold);
+  line-height: 18px;
+  text-align: center;
+  color: var(--tabla-accent-contrast);
+  background: var(--tabla-accent);
+  border-radius: var(--tabla-radius-full);
+}
+
+/* Filter chips container */
+.tabla-filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tabla-space-xs);
+  align-items: center;
+  padding: var(--tabla-space-sm) 0;
+}
+
+/* Individual chip */
+.tabla-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--tabla-space-xs) var(--tabla-space-sm);
+  background: var(--tabla-accent-bg, rgba(var(--tabla-accent-rgb), 0.1));
+  border: 1px solid var(--tabla-accent);
+  border-radius: var(--tabla-radius-full);
+  font-size: var(--tabla-font-size-sm);
+  color: var(--tabla-accent-text);
+}
+
+.tabla-filter-chip-label {
+  color: var(--tabla-text-muted);
+  margin-right: var(--tabla-space-xs);
+}
+
+.tabla-filter-chip-value {
+  font-weight: var(--tabla-weight-medium);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabla-filter-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-left: var(--tabla-space-xs);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--tabla-accent-text);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all var(--tabla-transition);
+}
+
+.tabla-filter-chip-remove:hover {
+  background: var(--tabla-accent);
+  color: var(--tabla-accent-contrast);
+}
+
+.tabla-filter-chip-remove:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+/* Clear all button */
+.tabla-filter-chip-clear-all {
+  padding: var(--tabla-space-xs) var(--tabla-space-sm);
+  background: transparent;
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius);
+  font-size: var(--tabla-font-size-sm);
+  color: var(--tabla-text-muted);
+  cursor: pointer;
+  transition: all var(--tabla-transition);
+}
+
+.tabla-filter-chip-clear-all:hover {
+  background: var(--tabla-danger-bg, rgba(var(--tabla-danger-rgb), 0.1));
+  border-color: var(--tabla-danger);
+  color: var(--tabla-danger);
+}
+
+.tabla-filter-chip-clear-all:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+@media (max-width: 576px) {
+	.tabla-filter-chips {
+	    flex-direction: column;
+	    align-items: flex-start;
+	}
+
+	.tabla-filter-chip-value {
+	    max-width: 100px;
+	}
+}
+
+/* ============================================
+   Column Profiles
+   ============================================ */
+
+/* Profile button */
+.tabla-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tabla-space-xs);
+}
+
+.tabla-profile-name {
+  font-weight: var(--tabla-weight-medium);
+}
+
+/* Profile dropdown menu */
+.tabla-profile-menu {
+  min-width: 280px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Column toggle items */
+.tabla-column-toggle {
+  display: flex;
+  align-items: center;
+}
+
+/* Scrollbar styling for menu */
+.tabla-profile-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tabla-profile-menu::-webkit-scrollbar-track {
+  background: var(--tabla-bg-secondary);
+}
+
+.tabla-profile-menu::-webkit-scrollbar-thumb {
+  background: var(--tabla-border);
+  border-radius: 3px;
+}
+
+.tabla-profile-menu::-webkit-scrollbar-thumb:hover {
+  background: var(--tabla-text-muted);
+}
+
+/* ============================================
+   Aggregations
+   ============================================ */
+
+/* Aggregation row */
+.tabla-aggregation-row {
+  background: var(--tabla-bg-secondary);
+  font-weight: var(--tabla-weight-medium);
+}
+
+.tabla-aggregation-row td {
+  padding: var(--tabla-space-sm) var(--tabla-space-md);
+  border-top: 2px solid var(--tabla-border);
+}
+
+/* Footer aggregation styling */
+tfoot .tabla-aggregation-row td {
+  border-top: 2px solid var(--tabla-border);
+  border-bottom: none;
+}
+
+/* Header aggregation styling */
+thead .tabla-aggregation-row td {
+  border-top: none;
+  border-bottom: 2px solid var(--tabla-border);
+}
+
+/* Aggregation cell */
+.tabla-aggregation-cell {
+  vertical-align: top;
+}
+
+/* Labels and values */
+.tabla-aggregation-label {
+  color: var(--tabla-text-muted);
+  font-size: var(--tabla-font-size-sm);
+  font-weight: var(--tabla-weight-normal);
+}
+
+.tabla-aggregation-value {
+  color: var(--tabla-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multiple aggregations per cell */
+.tabla-aggregation-multi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tabla-aggregation-line {
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* Group subtotal row */
+.tabla-group-subtotal {
+  background: var(--tabla-accent-bg, rgba(var(--tabla-accent-rgb), 0.05));
+  font-style: italic;
+}
+
+.tabla-group-subtotal td {
+  border-top: 1px dashed var(--tabla-border);
+  padding: var(--tabla-space-xs) var(--tabla-space-md);
+}
+
+.tabla-group-subtotal-label {
+  font-weight: var(--tabla-weight-semibold);
+  font-style: normal;
+}
+
+/* ============================================================
+   LiveBinding Styles
+   ============================================================ */
+
+/* Live indicator */
+.tabla-live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tabla-space-xs);
+  padding: var(--tabla-space-xs) var(--tabla-space-sm);
+  border-radius: var(--tabla-radius-sm);
+  font-size: var(--tabla-font-size-xs);
+  font-weight: var(--tabla-weight-medium);
+  background: var(--tabla-bg-subtle);
+  transition: all 0.2s ease;
+}
+
+/* Live dot pulse animation */
+.tabla-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.tabla-live-indicator.tabla-live-connected .tabla-live-dot {
+  background-color: var(--tabla-success);
+  animation: tabla-pulse 2s ease-in-out infinite;
+}
+
+.tabla-live-indicator.tabla-live-disconnected .tabla-live-dot {
+  background-color: var(--tabla-danger);
+  animation: none;
+}
+
+/* Row highlight animation for updates */
+.tabla-row-updated {
+  animation: tabla-row-highlight 1.5s ease-out;
+}
+
+/* Row highlight for new rows */
+.tabla-row-new {
+  animation: tabla-row-highlight-new 2s ease-out;
+}
+
+/* Row removing animation */
+.tabla-row-removing {
+  animation: tabla-row-remove 0.3s ease-out forwards;
+}
+
+/* Loading overlay for refreshes */
+.tabla-live-loading {
+  position: relative;
+}
+
+.tabla-live-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--tabla-bg) 70%, transparent);
+  pointer-events: none;
+  animation: tabla-fade-in 0.2s ease-out;
+}
+
+/* Reconnecting state */
+.tabla-live-indicator.tabla-live-reconnecting .tabla-live-dot {
+  background-color: var(--tabla-warning);
+  animation: tabla-blink 0.5s ease-in-out infinite;
+}
+
+/* ============================================================
+   Buttons & Export Styles
+   ============================================================ */
+
+/* Button container */
+.tabla-buttons {
+  display: flex;
+  gap: var(--tabla-space-sm);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Column visibility dropdown */
+.tabla-column-visibility-dropdown {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   Row Animations
+   ============================================================ */
+
+/* Row highlight base */
+.tabla-row-highlight {
+  animation: tabla-highlight 2s ease-out;
+}
+
+/* Highlight type modifiers */
+.tabla-row-highlight--update {
+  background-color: var(--tabla-warning-bg, rgba(255, 193, 7, 0.15)) !important;
+}
+
+.tabla-row-highlight--create {
+  background-color: var(--tabla-success-bg, rgba(25, 135, 84, 0.15)) !important;
+}
+
+.tabla-row-highlight--success {
+  background-color: var(--tabla-success-bg, rgba(25, 135, 84, 0.15)) !important;
+}
+
+.tabla-row-highlight--warning {
+  background-color: var(--tabla-warning-bg, rgba(255, 193, 7, 0.15)) !important;
+}
+
+.tabla-row-highlight--error {
+  background-color: var(--tabla-danger-bg, rgba(220, 53, 69, 0.15)) !important;
+}
+
+/* Create highlight uses different animation */
+.tabla-row-highlight--create {
+  animation: tabla-highlight-create 2s ease-out;
+}
+
+/* Removing animation */
+.tabla-row-removing {
+  pointer-events: none;
+}
+
+/* Inserting animation */
+.tabla-row-inserting {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabla-row-highlight,
+	.tabla-row-highlight--update,
+	.tabla-row-highlight--create,
+	.tabla-row-highlight--success,
+	.tabla-row-highlight--warning,
+	.tabla-row-highlight--error,
+	.tabla-row-removing,
+	.tabla-row-inserting {
+	    animation: none !important;
+	    transition: none !important;
+	}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+/* Hidden columns */
+.tabla-hidden {
+  display: none !important;
+}
+
+/* Control column */
+.tabla-control-header,
+.tabla-control-cell {
+  width: 30px;
+  min-width: 30px;
+  max-width: 30px;
+  text-align: center;
+  padding: var(--tabla-space-xs) !important;
+  vertical-align: middle;
+}
+
+.tabla-control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: none;
+  background: var(--tabla-bg-subtle);
+  color: var(--tabla-text-muted);
+  border-radius: var(--tabla-radius-sm, 0.25rem);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 0.75rem;
+}
+
+.tabla-control-btn:hover {
+  background: var(--tabla-accent);
+  color: var(--tabla-accent-contrast);
+}
+
+.tabla-control-btn:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+/* Expanded row */
+.tabla-row-expanded {
+  background: var(--tabla-bg-subtle) !important;
+}
+
+/* Details row */
+.tabla-details-row {
+  background: var(--tabla-bg-subtle);
+}
+
+.tabla-details-cell {
+  padding: var(--tabla-space-md) !important;
+  border-left: 3px solid var(--tabla-accent);
+}
+
+.tabla-details-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--tabla-space-sm);
+}
+
+.tabla-details-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tabla-space-xs);
+}
+
+.tabla-details-title {
+  font-weight: var(--tabla-weight-semibold, 600);
+  color: var(--tabla-text-muted, #6c757d);
+  font-size: var(--tabla-font-size-xs, 0.75rem);
+  text-transform: uppercase;
+}
+
+.tabla-details-data {
+  color: var(--tabla-text);
+}
+
+/* Responsive container */
+.tabla-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 992px) {
+	.tabla-toolbar {
+	    gap: var(--tabla-space-sm, 0.5rem);
+	}
+}
+
+@media (max-width: 768px) {
+	.tabla td,
+	.tabla th {
+	    padding: var(--tabla-space-sm) var(--tabla-space-xs);
+	}
+
+	.tabla-toolbar {
+	    flex-direction: column;
+	    align-items: stretch;
+	    gap: var(--tabla-space-sm, 0.5rem);
+	}
+
+	.tabla-toolbar-left,
+	.tabla-toolbar-right {
+	    width: 100%;
+	}
+
+	.tabla-toolbar-left {
+	    justify-content: flex-start;
+	}
+
+	.tabla-toolbar-right {
+	    flex-direction: column;
+	    align-items: stretch;
+	    gap: var(--tabla-space-sm, 0.5rem);
+	}
+
+	.tabla-search {
+	    width: 100%;
+	}
+
+	.tabla-search-input {
+	    min-width: 100%;
+	}
+
+	.tabla-length {
+	    width: 100%;
+	    justify-content: space-between;
+	}
+
+	.tabla-footer {
+	    flex-direction: column;
+	    text-align: center;
+	    gap: var(--tabla-space-sm);
+	}
+
+	.tabla-details-list {
+	    grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 576px) {
+	.tabla-toolbar-left {
+	    /* Allow buttons to wrap naturally instead of hidden scroll */
+	    flex-wrap: wrap;
+	    justify-content: flex-start;
+	    gap: var(--tabla-space-xs, 0.25rem);
+	}
+
+	.tabla-length-select {
+	    flex: 1;
+	    min-width: 5rem;
+	}
+}
+
+/* ============================================
+   TOOLBAR STYLE PRESETS
+   ============================================ */
+
+/* Preset: Bordered toolbar */
+.tabla-wrapper--toolbar-bordered {
+  --tabla-toolbar-border: 1px solid var(--tabla-border, #dee2e6);
+  --tabla-toolbar-padding: var(--tabla-space-sm, 0.5rem);
+}
+
+/* Preset: Background filled toolbar */
+.tabla-wrapper--toolbar-filled {
+  --tabla-toolbar-bg: var(--tabla-bg-secondary, #f8f9fa);
+  --tabla-toolbar-border: 1px solid var(--tabla-border, #dee2e6);
+  --tabla-toolbar-padding: var(--tabla-space-sm, 0.5rem) var(--tabla-space-md, 1rem);
+}
+
+.tabla-wrapper--toolbar-filled .tabla-toolbar {
+  border-radius: var(--tabla-radius, 0.375rem);
+  margin-bottom: var(--tabla-space-sm, 0.5rem);
+}
+
+/* ============================================================
+   Styling Enhancements
+   ============================================================ */
+
+/* Processing indicator overlay with spinner */
+.tabla-processing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--tabla-bg) 85%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.tabla-processing .tabla-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--tabla-border);
+  border-top-color: var(--tabla-accent);
+  border-radius: 50%;
+  animation: tabla-spin 0.8s linear infinite;
+}
+
+/* Loading overlay with spinner */
+.tabla-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: color-mix(in srgb, var(--tabla-bg) 90%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 15;
+}
+
+.tabla-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--tabla-border);
+  border-top-color: var(--tabla-accent);
+  border-radius: 50%;
+  animation: tabla-spin 0.8s linear infinite;
+}
+
+/* Zebra striping (BEM modifier on table element) */
+.tabla--striped tbody tr:nth-child(even) {
+  background: var(--tabla-bg-secondary, #f8f9fa);
+}
+
+.tabla--striped tbody tr:nth-child(even):hover {
+  background: var(--tabla-bg-hover, rgba(var(--tabla-accent-rgb), 0.08));
+}
+
+/* Zebra striping (class on wrapper) */
+.tabla-striped .tabla tbody tr:nth-child(even) {
+  background: var(--tabla-bg-secondary, #f8f9fa);
+}
+
+.tabla-striped .tabla tbody tr:nth-child(even):hover {
+  background: var(--tabla-bg-hover, rgba(var(--tabla-accent-rgb), 0.08));
+}
+
+/* Hover effect (class on wrapper) */
+.tabla-hover .tabla tbody tr:hover {
+  background: var(--tabla-bg-hover, rgba(var(--tabla-accent-rgb, 13, 110, 253), 0.12)) !important;
+  cursor: pointer;
+}
+
+/* Bordered variant */
+.tabla--bordered {
+  border: 1px solid var(--tabla-border);
+}
+
+.tabla--bordered th,
+.tabla--bordered td {
+  border: 1px solid var(--tabla-border);
+}
+
+/* Borderless variant */
+.tabla--borderless th,
+.tabla--borderless td {
+  border: none;
+}
+
+/* ============================================
+   DENSITY MODES
+   ============================================ */
+
+/* Compact density */
+.tabla--compact th,
+.tabla--compact td {
+  padding: var(--tabla-space-xs, 0.25rem) var(--tabla-space-sm, 0.5rem);
+  font-size: var(--tabla-font-size-sm, 0.8125rem);
+}
+
+.tabla--compact .tabla-header,
+.tabla--compact .tabla-footer {
+  padding: var(--tabla-space-xs, 0.25rem) 0;
+}
+
+@media (min-width: 768px) {
+	.tabla--compact .tabla-pagination .tabla-pagination {
+	    --tabla-pagination-size: 1.5rem;
+	    --tabla-pagination-font-size: var(--tabla-font-size-xs, 0.75rem);
+	}
+}
+
+.tabla--compact .tabla-select-cell {
+  padding: 0.125rem !important;
+}
+
+/* Comfortable density */
+.tabla--comfortable th,
+.tabla--comfortable td {
+  padding: var(--tabla-space-lg, 1rem) var(--tabla-space-md, 0.75rem);
+}
+
+.tabla--comfortable .tabla-header,
+.tabla--comfortable .tabla-footer {
+  padding: var(--tabla-space-md, 0.75rem) 0;
+}
+
+@media (min-width: 768px) {
+	.tabla--comfortable .tabla-pagination .tabla-pagination {
+	    --tabla-pagination-size: 2.5rem;
+	}
+}
+
+/* ============================================
+   COLUMN TYPE STYLES
+   ============================================ */
+
+/* Numeric columns (right-aligned, tabular nums) */
+.tabla td[data-type="number"],
+.tabla td[data-type="money"] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--tabla-font-mono, 'SF Mono', 'Monaco', 'Consolas', monospace);
+}
+
+/* Date columns */
+.tabla td[data-type="date"] {
+  white-space: nowrap;
+}
+
+/* Status badge styles */
+.tabla-status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--tabla-space-xs, 0.25rem) var(--tabla-space-sm, 0.5rem);
+  border-radius: var(--tabla-radius, 0.375rem);
+  font-size: var(--tabla-font-size-sm, 0.8125rem);
+  font-weight: var(--tabla-weight-medium, 500);
+  line-height: 1;
+}
+
+.tabla-status--success {
+  background: var(--tabla-success-bg, rgba(25, 135, 84, 0.1));
+  color: var(--tabla-success, #198754);
+}
+
+.tabla-status--warning {
+  background: var(--tabla-warning-bg, rgba(255, 193, 7, 0.15));
+  color: var(--tabla-warning-text, #997404);
+}
+
+.tabla-status--danger {
+  background: var(--tabla-danger-bg, rgba(220, 53, 69, 0.1));
+  color: var(--tabla-danger, #dc3545);
+}
+
+.tabla-status--info {
+  background: var(--tabla-info-bg, rgba(13, 202, 240, 0.1));
+  color: var(--tabla-info, #0dcaf0);
+}
+
+.tabla-status--secondary {
+  background: var(--tabla-bg-secondary, #e9ecef);
+  color: var(--tabla-text-muted, #6c757d);
+}
+
+.tabla-actions {
+  display: inline-flex;
+  gap: var(--tabla-space-xs, 0.25rem);
+}
+
+.tabla-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--tabla-radius, 0.375rem);
+  color: var(--tabla-text-muted, #6c757d);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tabla-action-btn:hover {
+  background: var(--tabla-bg-hover);
+  color: var(--tabla-text);
+}
+
+.tabla-action-btn--edit:hover {
+  color: var(--tabla-accent-text);
+  border-color: var(--tabla-accent);
+}
+
+.tabla-action-btn--view:hover {
+  color: var(--tabla-info, #0dcaf0);
+  border-color: var(--tabla-info, #0dcaf0);
+}
+
+.tabla-action-btn--delete:hover {
+  color: var(--tabla-danger);
+  border-color: var(--tabla-danger);
+}
+
+.tabla-action-btn:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset);
+  box-shadow: var(--tabla-focus-shadow);
+}
+
+/* Focus visible for rows */
+.tabla tbody tr:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset-inset);
+  box-shadow: var(--tabla-focus-shadow-inset);
+}
+
+@media (forced-colors: active) {
+	.tabla-row-selected {
+	    border: 2px solid currentColor;
+	}
+}
+
+@media print {
+	.tabla-wrapper {
+	    border: none;
+	    overflow: visible;
+	}
+
+	.tabla-header,
+	.tabla-search,
+	.tabla-length,
+	.tabla-buttons,
+	.tabla-pagination,
+	.tabla-loading-overlay,
+	.tabla-processing,
+	.tabla-control-cell,
+	.tabla-control-header,
+	.tabla-select-cell {
+	    display: none !important;
+	}
+
+	.tabla-container {
+	    overflow: visible;
+	    border: none;
+	}
+
+	.tabla {
+	    width: 100%;
+	    border-collapse: collapse;
+	}
+
+	.tabla th,
+	.tabla td {
+	    border: 1px solid #ccc;
+	    padding: 0.5rem;
+	}
+
+	.tabla thead {
+	    display: table-header-group;
+	}
+
+	.tabla tbody tr {
+	    break-inside: avoid;
+	}
+
+	.tabla-info {
+	    display: block !important;
+	    text-align: center;
+	    margin-top: 1rem;
+	}
+
+	.tabla-row-selected {
+	    background: none !important;
+	}
+
+	.tabla-details-row {
+	    display: none !important;
+	}
+}
+
+/* Focus visible styles for keyboard navigation */
+.tabla-body tr:focus {
+  outline: none;
+}
+
+.tabla-body tr:focus-visible,
+.tabla-row:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset-inset);
+  box-shadow: var(--tabla-focus-shadow-inset);
+}
+
+/* Header focus styles */
+.tabla th:focus-visible {
+  outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+  outline-offset: var(--tabla-focus-offset-inset);
+  box-shadow: var(--tabla-focus-shadow-inset);
+}
+
+@media (forced-colors: active) {
+	.tabla-row.selected,
+	.tabla-row-selected {
+	    outline: 2px solid SelectedItem;
+	}
+
+	.tabla-row:focus-visible,
+	.tabla tbody tr:focus-visible {
+	    outline: 2px solid Highlight;
+	}
+
+	.tabla-processing,
+	.tabla-status {
+	    border: 1px solid currentColor;
+	}
+
+	.tabla th.tabla-sortable {
+	    border: 1px solid currentColor;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabla-row.tabla-row-inserting,
+	.tabla-row.tabla-row-removing,
+	.tabla-row.tabla-row-highlight {
+	    animation: none !important;
+	    transition: none !important;
+	}
+
+	.tabla-row {
+	    transition: none !important;
+	}
+
+	.tabla-processing {
+	    animation: none !important;
+	}
+}
+
+/* ============================================
+   Stacked cards. Tabla.init(el, { responsive: { stack: 480 } }) adds
+   .tabla--stacked to the wrapper while its container is narrower than that. Each row
+   is a card: its title (the most important column) first, then each other column as a
+   label and value. Sorting stays as a row of header buttons. Nothing changes until asked.
+   ============================================ */
+.tabla--stacked .tabla,
+.tabla--stacked .tabla tbody {
+  display: block;
+  width: 100%;
+}
+
+/* cells keep their widths and ellipsis for a fixed table layout (max-width: 0); a card
+   needs them at their natural width */
+.tabla--stacked .tabla thead th,
+.tabla--stacked .tabla tbody td {
+  width: auto;
+  max-width: none;
+  overflow: visible;
+}
+
+.tabla--stacked .tabla thead tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 0 8px;
+}
+
+.tabla--stacked .tabla thead th {
+  display: inline-flex;
+  align-items: center;
+  height: auto;
+  min-height: var(--tabla-tap-min, 44px);
+  padding: 0 12px;
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius-full);
+  background: var(--tabla-bg-secondary);
+  position: relative;
+}
+
+/* the cards flow with the page: a fixed header's scroll box (an inline max-height) would be
+   a scroll inside a scroll */
+.tabla--stacked .tabla-container {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.tabla--stacked .tabla thead th.tabla-hidden.tabla-sortable {
+  display: inline-flex !important;
+}
+
+.tabla--stacked .tabla thead th:not(.tabla-sortable):not(:has(input)) {
+  display: none !important;
+}
+
+.tabla--stacked .tabla tbody tr {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: auto;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--tabla-border);
+  border-radius: var(--tabla-radius-lg);
+  background: var(--tabla-bg-elevated);
+}
+
+.tabla--stacked .tabla tbody td {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  text-align: right;
+}
+
+.tabla--stacked .tabla tbody td.tabla-hidden:not(.tabla-control-cell) {
+  display: flex !important;
+}
+
+.tabla--stacked .tabla tbody td[data-label]::before {
+  content: attr(data-label);
+  color: var(--tabla-text-secondary);
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.tabla--stacked .tabla tbody td.tabla-card-title {
+  order: -1;
+  justify-content: flex-start;
+  font-weight: 600;
+  font-size: 1.05em;
+  text-align: left;
+}
+
+.tabla--stacked .tabla tbody td.tabla-card-title::before {
+  content: none;
+}
+
+/* a row's checkbox sits in the card's top corner, beside the title, in a tap-sized box */
+.tabla--stacked .tabla tbody tr {
+  position: relative;
+}
+
+.tabla--stacked .tabla tbody td.tabla-select-cell {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--tabla-tap-min, 44px);
+  min-width: 0;
+  height: var(--tabla-tap-min, 44px);
+  padding: 0 !important;
+  justify-content: center;
+  align-items: center;
+}
+
+.tabla--stacked .tabla tbody tr:has(> td.tabla-select-cell) td.tabla-card-title {
+  padding-right: var(--tabla-tap-min, 44px);
+}
+
+.tabla--stacked .tabla-details-row,
+.tabla--stacked .tabla-control-cell,
+.tabla--stacked .tabla-control-header {
+  display: none !important;
+}
+
+/**
+ * Pagination controls
+ *
+ * .tabla-pagination            the controls' root: a <nav> ('pages', 'simple') or a <div> ('loadmore')
+ *   --pages | --simple | --loadmore, --compact | --comfortable, --single (everything on one page)
+ *   .is-loading (aria-busy), .is-disabled
+ * __list / __item / __btn      prev, page numbers, next (first/last with showFirstLast)
+ *   __page.is-current          the current page (aria-current="page")
+ *   __btn.is-disabled          aria-disabled: still focusable, so focus isn't lost at the ends
+ * __ellipsis, __current        the gap between numbers; "Page 2 of 6" in 'simple'
+ * __more (.is-loading/.is-retry), __end     Load more / Try again, and "All items loaded"
+ * __status, __status-text, __retry          the error line and its Try again button
+ * __meta, __info, __size, __size-select     "Showing 21–40 of 120" and the page-size picker
+ * __sentinel                   the infinite-scroll sentinel (needs no styling)
+ *
+ * Colours, radii and focus rings are the theme's tokens (css/themes.css), so every theme,
+ * the accent and high contrast apply. Below 768 px every control is at least 44 by 44 px.
+ *
+ * @version 1.0.7
+ */
+
+/* ==========================================================================
+   Root
+   ========================================================================== */
+.tabla-pagination {
+    --tabla-pagination-size: 2rem;
+    --tabla-pagination-gap: 0.25rem;
+    --tabla-pagination-font-size: var(--tabla-font-size-sm, 0.875rem);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    /* the full width of its container, whatever that container is (a centring flex box
+       included): the page-number window is sized to this width (_renderPageButtons), so
+       it mustn't shrink to its own content */
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    color: var(--tabla-text);
+    font-size: var(--tabla-pagination-font-size);
+}
+
+/* `hidden` wins over the display values below */
+.tabla-pagination [hidden],
+.tabla-pagination[hidden] {
+    display: none !important;
+}
+
+.tabla-pagination--compact {
+    --tabla-pagination-size: 1.5rem;
+    --tabla-pagination-font-size: var(--tabla-font-size-xs, 0.75rem);
+}
+
+.tabla-pagination--comfortable {
+    --tabla-pagination-size: 2.5rem;
+    --tabla-pagination-gap: 0.375rem;
+}
+
+.tabla-pagination--loadmore {
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   Prev / page numbers / next
+   ========================================================================== */
+
+/* one row: Pagination sizes the window to the root's width (see _renderPageButtons), so when the
+   info line doesn't fit beside the list it's the info line that moves to the next row */
+.tabla-pagination__list {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--tabla-pagination-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tabla-pagination__item,
+.tabla-pagination__ellipsis,
+.tabla-pagination__current {
+    display: flex;
+    align-items: center;
+}
+
+.tabla-pagination__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--tabla-pagination-size);
+    height: var(--tabla-pagination-size);
+    padding: 0 0.5rem;
+    border: 1px solid var(--tabla-border);
+    border-radius: var(--tabla-radius);
+    background: var(--tabla-bg);
+    color: var(--tabla-text);
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tabla-pagination__ellipsis {
+    justify-content: center;
+    min-width: 1.25rem;
+    color: var(--tabla-text-muted);
+}
+
+.tabla-pagination__current {
+    padding: 0 0.5rem;
+    white-space: nowrap;
+}
+
+/* arrows point the way the text reads */
+[dir="rtl"] .tabla-pagination__first span,
+[dir="rtl"] .tabla-pagination__prev span,
+[dir="rtl"] .tabla-pagination__next span,
+[dir="rtl"] .tabla-pagination__last span {
+    display: inline-block;
+    transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   Load more / Try again
+   ========================================================================== */
+.tabla-pagination__more,
+.tabla-pagination__retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 1.25rem;
+    border: 1px solid var(--tabla-accent);
+    border-radius: var(--tabla-radius);
+    background: transparent;
+    color: var(--tabla-accent-text);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* a spinner drawn by the button itself while it loads */
+.tabla-pagination__more.is-loading::before {
+    content: '';
+    width: 0.875em;
+    height: 0.875em;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: tabla-pagination-spin 0.75s linear infinite;
+}
+
+.tabla-pagination__end {
+    margin: 0;
+    color: var(--tabla-text-muted);
+}
+
+/* ==========================================================================
+   Error line, info, page size
+   ========================================================================== */
+.tabla-pagination__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    color: var(--tabla-danger-text);
+}
+
+.tabla-pagination--loadmore .tabla-pagination__status {
+    justify-content: center;
+}
+
+.tabla-pagination__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.tabla-pagination__meta:empty {
+    display: none;
+}
+
+.tabla-pagination__info {
+    margin: 0;
+    color: var(--tabla-text-muted);
+}
+
+.tabla-pagination__size {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--tabla-text-muted);
+}
+
+.tabla-pagination__size-select {
+    min-height: var(--tabla-pagination-size);
+    padding: 0 0.5rem;
+    border: 1px solid var(--tabla-border);
+    border-radius: var(--tabla-radius);
+    background: var(--tabla-bg);
+    color: var(--tabla-text);
+    font: inherit;
+}
+
+/* ==========================================================================
+   Focus
+   ========================================================================== */
+.tabla-pagination__btn:focus-visible,
+.tabla-pagination__more:focus-visible,
+.tabla-pagination__retry:focus-visible,
+.tabla-pagination__size-select:focus-visible,
+.tabla-pagination__end:focus-visible {
+    outline: var(--tabla-focus-width) var(--tabla-focus-style) var(--tabla-focus-color);
+    outline-offset: var(--tabla-focus-offset);
+    box-shadow: var(--tabla-focus-shadow);
+}
+
+@media (max-width: 767.98px) {
+	.tabla-pagination {
+	        --tabla-pagination-size: 44px;
+	        justify-content: center;
+	}
+
+	.tabla-pagination__more,
+	.tabla-pagination__retry {
+	        min-height: 44px;
+	        min-width: 44px;
+	}
+
+	.tabla-pagination__list,
+	.tabla-pagination__meta,
+	.tabla-pagination__status {
+	        justify-content: center;
+	        text-align: center;
+	}
+
+	.tabla-pagination__meta {
+	        width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabla-pagination__btn,
+	.tabla-pagination__more,
+	.tabla-pagination__retry {
+	        transition: none;
+	}
+
+	.tabla-pagination__more.is-loading::before {
+	        animation: none;
+	        border-right-color: currentColor;
+	        opacity: 0.5;
+	}
+}
+
+@media print {
+	.tabla-pagination {
+	        display: none !important;
+	}
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+
+@keyframes tabla-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes tabla-row-highlight-new {
+  0% {
+    background-color: rgba(var(--tabla-accent-rgb, 13, 110, 253), 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tabla-row-remove {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+}
+
+@keyframes tabla-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tabla-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes tabla-highlight {
+  0% {
+    background-color: var(--tabla-warning-bg, rgba(255, 193, 7, 0.3));
+  }
+  70% {
+    background-color: var(--tabla-warning-bg, rgba(255, 193, 7, 0.15));
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tabla-highlight-create {
+  0% {
+    background-color: var(--tabla-success-bg, rgba(25, 135, 84, 0.3));
+  }
+  70% {
+    background-color: var(--tabla-success-bg, rgba(25, 135, 84, 0.15));
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tabla-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tabla-pagination-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   Rows by theme: every one of these reads a token
+   ============================================================ */
+
+.tabla-striped .tabla tbody tr:nth-child(even),
+.tabla--striped tbody tr:nth-child(even) {
+  background: var(--tabla-stripe);
+}
+
+.tabla-hover .tabla tbody tr:hover {
+  background: var(--tabla-row-hover);
+  cursor: pointer;
+}
+
+.tabla-striped.tabla-hover .tabla tbody tr:nth-child(even):hover,
+.tabla-striped .tabla tbody tr:nth-child(even):hover,
+.tabla--striped tbody tr:nth-child(even):hover {
+  background: var(--tabla-stripe-hover);
+}
+
+.tabla-loading-overlay,
+.tabla-processing {
+  background: var(--tabla-veil);
+}
+
+.tabla-highlight {
+  background: var(--tabla-mark-bg);
+  color: var(--tabla-mark-text);
+}
+
+.tabla-row-updated {
+  animation: tabla-row-highlight 1.5s ease-out;
+}
+
+@keyframes tabla-row-highlight {
+  0% {
+    background-color: var(--tabla-row-flash);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+/* A bar drawn behind a cell's number */
+.tabla-data-bar-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 4rem;
+  min-height: 1.5rem;
+  background: var(--tabla-bg-tertiary);
+  border-radius: var(--tabla-radius-sm);
+  overflow: hidden;
+}
+
+.tabla-data-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  opacity: 0.35;
+  border-radius: inherit;
+}
+
+.tabla-data-bar-value {
+  position: relative;
+  padding: 0 0.375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla-icon-set-icon {
+  margin-inline-end: 0.125rem;
+}
+
+/* Totals stay in view while the rows scroll */
+.tabla-scroll-body tfoot .tabla-aggregation-row td {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: var(--tabla-bg-secondary);
+}
+
+/* Menus inside a table's toolbar open over the rows */
+.tabla-wrapper .tabla-dropdown .tabla-menu {
+  z-index: 1010;
+}
+
+.tabla-profile-menu .tabla-menu-item,
+.tabla-column-visibility-dropdown .tabla-menu-item {
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabla-btn,
+  .tabla-input,
+  .tabla-select {
+    transition: none;
+  }
+
+  .tabla-row-updated {
+    animation: none;
+  }
+}
+
+@media print {
+  .tabla-menu,
+  .tabla-notice,
+  .tabla-buttons {
+    display: none !important;
+  }
+}
+
+/* Totals: a label over its number, whole whatever the column's width */
+.tabla .tabla-aggregation-cell {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.tabla-aggregation-line {
+  white-space: normal;
+}
+
+.tabla-aggregation-label {
+  display: block;
+  font-size: var(--tabla-font-size-xs);
+}
+
+.tabla-aggregation-value {
+  display: block;
+  white-space: nowrap;
+}

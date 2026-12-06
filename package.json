@@ -1,0 +1,35 @@
+{
+  "name": "tabla",
+  "version": "0.1.0",
+  "description": "A data table for the browser: one script, one stylesheet",
+  "main": "tabla.js",
+  "browser": "tabla.js",
+  "style": "tabla.css",
+  "files": [
+    "tabla.js",
+    "tabla.css",
+    "locales/",
+    "docs/",
+    "README.md",
+    "Changes",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node bin/tabla-test.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "table",
+    "datatable",
+    "grid",
+    "sorting",
+    "pagination",
+    "filtering",
+    "accessibility",
+    "es5",
+    "no-build",
+    "no-dependencies"
+  ],
+  "author": "LNATION",
+  "license": "MIT"
+}

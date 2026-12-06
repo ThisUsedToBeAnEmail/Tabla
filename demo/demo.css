@@ -1,0 +1,80 @@
+/* The demo page */
+
+body {
+  margin: 0;
+  padding: 1rem 1.25rem 3rem;
+  font-family: var(--tabla-font);
+  color: var(--tabla-text);
+  background: var(--tabla-bg);
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto 1.5rem;
+}
+
+.demo-head h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.demo-controls,
+.demo-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.demo-filters {
+  margin-bottom: 0.75rem;
+}
+
+.demo-section {
+  margin-bottom: 3rem;
+}
+
+.demo-section h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+
+.demo-section > p {
+  max-width: 44rem;
+  margin: 0 0 1rem;
+  color: var(--tabla-text-secondary);
+  font-size: 0.9375rem;
+}
+
+.demo-note {
+  min-height: 1.5em;
+  font-size: 0.875rem;
+}
+
+.demo-phone {
+  box-sizing: border-box;
+  width: 360px;
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--tabla-border);
+  border-radius: 16px;
+}
+
+.demo-up {
+  color: var(--tabla-success);
+}
+
+.demo-down {
+  color: var(--tabla-danger);
+}
